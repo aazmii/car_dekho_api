@@ -1,3 +1,3 @@
 ### Lesson-2
-- Installation of RDF
+- Installation of DRF
 - Usage of api_view

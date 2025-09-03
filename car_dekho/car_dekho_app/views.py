@@ -2,13 +2,15 @@ from django.shortcuts import render
 
 # Create your views here.
 from django.http import JsonResponse
-from car_dekho_app.models import Cars
+from car_dekho_app.models import Cars, Showrooms
 # Create your views here.
 from django.http import JsonResponse
-from car_dekho_app.api_files.serializers import CarSerializier
+from car_dekho_app.api_files.serializers import CarSerializier, ShowroomSerializer
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
+from rest_framework.views import APIView
 from rest_framework import status
+
 
 @api_view(['GET', 'POST'])
 def car_list(request): 
@@ -46,3 +48,16 @@ def car_detail(request,id):
         car = Cars.objects.get(id= id)
         car.deelte()
         return Response(status = status.HTTP_204_NO_CONTENT)
+    
+class ShowroomView(APIView): 
+    def get(self, request): 
+       showrooms = Showrooms.objects.all()
+       serializer = ShowroomSerializer(showrooms, many=True)
+       return Response(serializer.data)
+    def post (self,request): 
+        serializer = ShowroomSerializer(data = request.data)
+        if serializer.is_valid(): 
+            serializer.save()
+            return Response(serializer.data)
+        else : 
+            return Response(serializer.errors)

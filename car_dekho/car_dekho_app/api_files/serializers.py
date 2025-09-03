@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from car_dekho_app.models import Cars
+from car_dekho_app.models import Cars, Showrooms
 
 # 3. Object level
 def alphanumeric (value): 
@@ -41,3 +41,10 @@ class CarSerializier (serializers.Serializer):
         
     #CUSTOM VALIDATORS
     # -> SEE alphanumeric
+
+    
+class ShowroomSerializer (serializers.ModelSerializer): 
+    class Meta: 
+        model = Showrooms
+        fields = ['id','name','location','website']
+
